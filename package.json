@@ -1,0 +1,12 @@
+{
+  "name": "shelf-notes",
+  "version": "1.0.0",
+  "scripts": {
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "author": "Beka (https://github.com/thisisbeka)",
+  "description": "Личный дневник чтения с прогрессом, заметками, поиском и переносом данных в JSON."
+}

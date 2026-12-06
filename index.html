@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Shelf Notes · Дневник чтения</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="library.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<header>
+  <strong><i></i>Shelf Notes</strong>
+  <div class="actions">
+    <button id="export">Экспорт JSON</button>
+    <label class="upload">Импорт<input type="file" id="file" accept=".json,application/json"></label>
+    <button id="new" class="primary">＋ Книга</button>
+  </div>
+</header>
+<p id="warning" role="alert"></p>
+<p id="message" role="status"></p>
+<main>
+  <aside>
+    <div class="line"><h1>Моя полка</h1><span id="total"></span></div>
+    <input type="search" id="search" placeholder="Книги, авторы, заметки" aria-label="Поиск по журналу">
+    <select id="filter" aria-label="Состояние книги">
+      <option value="all">Все книги</option><option value="planned">В планах</option>
+      <option value="reading">Читаю</option><option value="done">Прочитано</option>
+    </select>
+    <div id="shelf"></div>
+  </aside>
+  <div>
+    <p id="empty" hidden>Книг пока нет. Нажмите «＋ Книга» или импортируйте журнал.</p>
+    <div id="detail">
+      <section class="book">
+        <div class="cover" aria-hidden="true"><span id="symbol"></span></div>
+        <div>
+          <div class="line"><span id="status"></span><button id="edit">Изменить</button></div>
+          <h2 id="heading"></h2>
+          <p id="author"></p>
+          <div class="line"><span id="progress"></span><b id="percent"></b></div>
+          <progress max="100" value="0" aria-label="Прогресс чтения"></progress>
+          <form id="advance">
+            <label>Прочитано <input type="number" required id="read" min="0"></label>
+            <button>Обновить</button>
+            <button type="button" id="finish">Дочитано</button>
+          </form>
+        </div>
+      </section>
+      <section class="notes">
+        <h2>Заметки на полях</h2>
+        <form id="add-note">
+          <textarea maxlength="4000" id="note" required aria-label="Текст заметки" placeholder="Что хочется запомнить?"></textarea>
+          <div class="line">
+            <label>Страница <input type="number" id="page" required min="1"></label>
+            <button class="primary">Добавить заметку</button>
+          </div>
+        </form>
+        <div id="list"></div>
+      </section>
+    </div>
+  </div>
+</main>
+<footer>Данные этого браузера · <button id="clear">Очистить полку</button> · <button id="demo">Пример</button></footer>
+<dialog id="editor">
+  <form id="save-book">
+    <div class="line"><h2 id="dialog-title"></h2><button id="close" type="button" aria-label="Закрыть">×</button></div>
+    <label>Название<input id="title" required maxlength="140"></label>
+    <label>Автор или издательство<input id="byline" maxlength="100"></label>
+    <label>Всего страниц<input type="number" id="pages" min="1" max="100000" required></label>
+    <p id="problem" role="alert"></p>
+    <div class="line"><button class="primary">Сохранить</button><button type="button" id="remove">Удалить книгу</button></div>
+  </form>
+</dialog>
+</body>
+</html>
